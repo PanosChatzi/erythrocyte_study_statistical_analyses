@@ -7,10 +7,12 @@
 # Affiliation: PhD candidate at Aristotle University of Thessaloniki, Greece
 # Contact: chatzinpn@phed-sr.auth.gr
 #
-# Latest update: 11/09/2024
+# Latest update: 18/07/2025
 
 # Functions ----
-source(file = "D:/Rdirectory/phd_projects/Erythrocyte-Metabolism/code/RBC_oxygen_model.R")
+# Install devtools if required to install the package from GitHub
+devtools::install_github("PanosChatzi/erythrocyte-oxygen-metabolism")
+library(rbcOxy)
 
 # Data ----
 p50_data <- readr::read_csv2("data/p50_data.csv")
@@ -29,36 +31,44 @@ blood_po2 <- 100
 # Modeling ----
 # Step 1. Calculate p50 values for each condition and timepoint (pre-, post-exercise).
 # Control condition p50
-p50_con_rest <- model_p50(dpg_rbc = p50_data$bpg_con_rest,
-                          pH_rbc = rbc_ph(p50_data$pH_con_rest),
+p50_con_rest <- model_p50(dpg_s = p50_data$bpg_con_rest,
+                          pH_blood = p50_data$pH_con_rest,
                           temp = blood_temp_pre,
-                          pco2 = blood_pco2)
+                          pco2 = blood_pco2,
+                          is_blood_ph = FALSE)
 
-p50_con_pre <- model_p50(dpg_rbc = p50_data$bpg_con_pre, 
-                         pH_rbc = rbc_ph(p50_data$pH_con_pre),
-                         temp = blood_temp_pre,
-                         pco2 = blood_pco2)
 
-p50_con_post <- model_p50(dpg_rbc = p50_data$bpg_con_post, 
-                          pH_rbc = rbc_ph(p50_data$pH_con_post),
+# Complete like the above
+p50_con_pre <- model_p50(dpg_s = p50_data$bpg_con_pre,
+                          pH_blood = p50_data$pH_con_pre,
+                          temp = blood_temp_pre,
+                          pco2 = blood_pco2,
+                          is_blood_ph = FALSE)
+
+p50_con_post <- model_p50(dpg_s = p50_data$bpg_con_post,
+                          pH_blood = p50_data$pH_con_post,
                           temp = blood_temp_post,
-                          pco2 = blood_pco2)
+                          pco2 = blood_pco2,
+                          is_blood_ph = FALSE)
 
 # Experimental condition p50
-p50_exp_rest <- model_p50(dpg_rbc = p50_data$bpg_exp_rest,
-                          pH_rbc = rbc_ph(p50_data$pH_exp_rest),
+p50_exp_rest <- model_p50(dpg_s = p50_data$bpg_exp_rest,
+                          pH_blood = p50_data$pH_exp_rest,
                           temp = blood_temp_pre,
-                          pco2 = blood_pco2)
+                          pco2 = blood_pco2,
+                          is_blood_ph = FALSE)
 
-p50_exp_pre <- model_p50(dpg_rbc = p50_data$bpg_exp_pre, 
-                         pH_rbc = rbc_ph(p50_data$pH_exp_pre),
-                         temp = blood_temp_pre,
-                         pco2 = blood_pco2)
+p50_exp_pre <- model_p50(dpg_s = p50_data$bpg_exp_pre,
+                          pH_blood = p50_data$pH_exp_pre,
+                          temp = blood_temp_pre,
+                          pco2 = blood_pco2,
+                          is_blood_ph = FALSE)
 
-p50_exp_post <- model_p50(dpg_rbc = p50_data$bpg_exp_post,
-                          pH_rbc = rbc_ph(p50_data$pH_exp_post),
+p50_exp_post <- model_p50(dpg_s = p50_data$bpg_exp_post,
+                          pH_blood = p50_data$pH_exp_post,
                           temp = blood_temp_post,
-                          pco2 = blood_pco2)
+                          pco2 = blood_pco2,
+                          is_blood_ph = FALSE)
 
 # Step 2. Prepare dataframe
 p50_df <- data.frame(p50_con_rest, p50_con_pre, p50_con_post, 

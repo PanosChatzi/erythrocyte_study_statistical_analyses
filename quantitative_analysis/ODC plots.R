@@ -8,16 +8,17 @@
 # Affiliation: PhD candidate at Aristotle University of Thessaloniki, Greece
 # Contact: chatzinpn@phed-sr.auth.gr
 #
-# Latest update: 11/09/2024
+# Latest update: 18/07/2025
 
 # Functions ----
-source(file = "D:/Rdirectory/phd_projects/Erythrocyte-Metabolism/code/RBC_oxygen_model.R")
+devtools::install_github("PanosChatzi/erythrocyte-oxygen-metabolism")
+library(rbcOxy)
 
 # Data ----
 # Set the experimental parameters
 
 # Load the 2,3-BPG values
-load("quantitative_analysis/quantitative results/p50_statistics.RData")
+load("quantitative_analysis/quantitative_results/p50_statistics.RData")
 
 p50_mean_dat <- p50_results$Summary_table
 
@@ -29,10 +30,10 @@ p50_exp_post <- p50_mean_dat["p50_exp_post"]
 # Step 2. Calculate the oxygen saturation using the Hill equation.
 po2 <- 0:100  # create a vector of values for the partial pressure of oxygen.
 
-SHbO2_con_pre <- model_hill(po2 = po2, p50 = p50_mean_dat["p50_con_pre"])
-SHbO2_con_post <- model_hill(po2 = po2, p50 = p50_mean_dat["p50_con_post"])
-SHbO2_exp_pre <- model_hill(po2 = po2, p50 = p50_mean_dat["p50_exp_pre"])
-SHbO2_exp_post <- model_hill(po2 = po2, p50 = p50_mean_dat["p50_exp_post"])
+SHbO2_con_pre <- hill_model(po2 = po2, p50 = p50_mean_dat["p50_con_pre"])
+SHbO2_con_post <- hill_model(po2 = po2, p50 = p50_mean_dat["p50_con_post"])
+SHbO2_exp_pre <- hill_model(po2 = po2, p50 = p50_mean_dat["p50_exp_pre"])
+SHbO2_exp_post <- hill_model(po2 = po2, p50 = p50_mean_dat["p50_exp_post"])
 
 # Step 3. Plot
 library(ggplot2)
