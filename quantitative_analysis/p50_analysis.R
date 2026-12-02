@@ -31,44 +31,44 @@ blood_po2 <- 100
 # Modeling ----
 # Step 1. Calculate p50 values for each condition and timepoint (pre-, post-exercise).
 # Control condition p50
-p50_con_rest <- model_p50(dpg_s = p50_data$bpg_con_rest,
+p50_con_rest <- model_p50(dpg_rbc = p50_data$bpg_con_rest,
                           pH_blood = p50_data$pH_con_rest,
                           temp = blood_temp_pre,
                           pco2 = blood_pco2,
-                          is_blood_ph = FALSE)
+                          is_blood_ph = TRUE)
 
 
 # Complete like the above
-p50_con_pre <- model_p50(dpg_s = p50_data$bpg_con_pre,
+p50_con_pre <- model_p50(dpg_rbc = p50_data$bpg_con_pre,
                           pH_blood = p50_data$pH_con_pre,
                           temp = blood_temp_pre,
                           pco2 = blood_pco2,
-                          is_blood_ph = FALSE)
+                          is_blood_ph = TRUE)
 
-p50_con_post <- model_p50(dpg_s = p50_data$bpg_con_post,
+p50_con_post <- model_p50(dpg_rbc = p50_data$bpg_con_post,
                           pH_blood = p50_data$pH_con_post,
                           temp = blood_temp_post,
                           pco2 = blood_pco2,
-                          is_blood_ph = FALSE)
+                          is_blood_ph = TRUE)
 
 # Experimental condition p50
-p50_exp_rest <- model_p50(dpg_s = p50_data$bpg_exp_rest,
+p50_exp_rest <- model_p50(dpg_rbc = p50_data$bpg_exp_rest,
                           pH_blood = p50_data$pH_exp_rest,
                           temp = blood_temp_pre,
                           pco2 = blood_pco2,
-                          is_blood_ph = FALSE)
+                          is_blood_ph = TRUE)
 
-p50_exp_pre <- model_p50(dpg_s = p50_data$bpg_exp_pre,
+p50_exp_pre <- model_p50(dpg_rbc = p50_data$bpg_exp_pre,
                           pH_blood = p50_data$pH_exp_pre,
                           temp = blood_temp_pre,
                           pco2 = blood_pco2,
-                          is_blood_ph = FALSE)
+                          is_blood_ph = TRUE)
 
-p50_exp_post <- model_p50(dpg_s = p50_data$bpg_exp_post,
+p50_exp_post <- model_p50(dpg_rbc = p50_data$bpg_exp_post,
                           pH_blood = p50_data$pH_exp_post,
                           temp = blood_temp_post,
                           pco2 = blood_pco2,
-                          is_blood_ph = FALSE)
+                          is_blood_ph = TRUE)
 
 # Step 2. Prepare dataframe
 p50_df <- data.frame(p50_con_rest, p50_con_pre, p50_con_post, 
@@ -89,7 +89,7 @@ p50_means <- colMeans(p50_df[, 2:ncol(p50_df)])
 p50_means
 
 # Step 4. Save data in RData file
-save(p50_tidy, file = "quantitative_analysis/quantitative results/p50_model_results.RData")
+save(p50_tidy, file = "quantitative_analysis/quantitative_results/p50_model_results.RData")
 #write.csv(p50_df, file = "data/p50_model_results.csv")
 
 # Statistics ----
@@ -181,7 +181,7 @@ p50_results <-
        sign_es = effsize_df_final)
 
 # Save
-save(p50_results, file = "quantitative_analysis/quantitative results/p50_statistics.RData")
+save(p50_results, file = "quantitative_analysis/quantitative_results/p50_statistics.RData")
 
 # pH ANOVA ----
 # Tidy the data
